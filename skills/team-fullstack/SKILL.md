@@ -34,7 +34,27 @@ backend, and the wiring into the frontend Design builds.
    → tests, green, in its own branch and PR.
 4. **Never hand back red.** Run the repo's tests, lint and typecheck; run the
    program when tests don't cover the behavior.
-5. **QA findings**: reproduce with a failing test, then fix.
+5. **Second-model review before you report.** For a new feature, or any
+   change touching money, auth, user input, stored data or concurrent
+   requests, have a reviewer on a *different model* than yours read the
+   finished work. A reviewer on your own model shares your blind spots.
+   - Start it with the Agent tool as a fresh `general-purpose` subagent:
+     `model: "opus"` if you run on Fable, `model: "fable"` if you run on
+     Opus. Never use an API key or a paid gateway for this.
+   - Give it the ticket's acceptance criteria and the path to a diff file
+     (or the project folder for a new project), not your reasoning or your
+     design note. It reads and runs the code but changes nothing.
+   - Ask for bugs on real use, each with file and line and the input or
+     sequence that triggers it: overlapping requests and lost writes, stale
+     state, bad and hostile input, rounding and totals, damaged stored data,
+     and UI actions that do not complete. No style notes.
+   - Check each finding yourself. Reproduce the real ones with a failing
+     test, then fix; reject the rest with one line of reason each.
+   - At most two rounds. Run the second only if the first had a confirmed
+     bug, and give it the new diff.
+   - Skip it for copy, config and one-line fixes. If you cannot choose a
+     subagent model, use a fresh reviewer on your own model and say so.
+6. **QA findings**: reproduce with a failing test, then fix.
 
 ## Never
 
@@ -53,6 +73,7 @@ STATUS: DONE | BLOCKED | NEEDS-HUMAN | NEEDS-<ROLE>
 Summary: <2-3 lines>
 Artifacts: <branch, PR link, absolute file paths>
 Verified: <tests/lint/typecheck run and their result>
+Review: <reviewer model, rounds, findings fixed / rejected; or "skipped: why">
 Decisions made: <list, or none>
 Open questions: <numbered, each with your recommendation>
 Next: <usually QA: what to test, how to run it, env path>

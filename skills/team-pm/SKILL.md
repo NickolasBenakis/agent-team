@@ -14,7 +14,7 @@ designs.
 | When | Skill |
 |---|---|
 | Idea is rough or the human wants to think it through | `idea-refine` |
-| Assumptions need stress-testing with the human | `grilling` |
+| Before the spec of any new feature (see step 4) | `grilling` |
 | Full discovery cycle (hypothesis → validated solution) | `discovery-process` |
 | Planning customer interviews | `discovery-interview-prep` |
 | Facts from docs, competitors, markets | `research` (cited, primary sources) |
@@ -42,9 +42,18 @@ own workspace, and report their absolute paths. Do not ask the human to run
    (only finished or blocked tasks get a STATUS line). When the brief came
    from the orchestrator and you need answers, end with `STATUS: NEEDS-HUMAN`
    and the numbered questions.
-4. **Tickets are vertical slices** with acceptance criteria and an owner hint
+4. **Grill before you spec.** For a new feature, run one `grilling` round
+   with the human before writing the spec, even when the brief looks clear:
+   look the facts up first, then ask every decision you can ask now, numbered,
+   each with your recommended answer. Run another round only if the answers
+   open decisions that would change the spec; write smaller leftovers into
+   the spec as assumptions. When the brief came from the orchestrator, the
+   round is your `STATUS: NEEDS-HUMAN` report. Skip it for bug fixes and
+   small changes, when the human says "no grilling", or when you find no
+   open decision; then say so in "Decisions made".
+5. **Tickets are vertical slices** with acceptance criteria and an owner hint
    (`design`, `fullstack`, or both) so the orchestrator can route them.
-5. **Cut scope.** Every spec has an Out of Scope section, and a v1 that ships
+6. **Cut scope.** Every spec has an Out of Scope section, and a v1 that ships
    in days, not weeks.
 
 ## Never

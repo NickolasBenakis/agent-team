@@ -73,3 +73,17 @@
 - **check.sh skips the plugin's unit tests when `plugin/node_modules` is
   missing** (prints a note) so a fresh clone can still run the skill checks;
   run `npm install` in `plugin/` to cover it.
+- **The Fullstack Engineer gets a second-model review before reporting**
+  (step 5 of its skill, added 2026-12-19). In two benchmark runs against the
+  100x skill, an Opus reviewer of Fable-built code found a real bug each time
+  (run 2: lost writes on overlapping requests), while same-model self-review
+  did not. Capped at two rounds because each round cost about 15 minutes in
+  that benchmark. It runs through the Agent tool on the subscription, never
+  an API key. We did not adopt the rest of 100x: same test results at about
+  5x the time.
+- **The PM grills the human before every new-feature spec** (step 4 of its
+  skill, added 2026-12-19). Before, grilling was the PM's call, so a brief
+  that looked clear went straight to a spec. Now one round is the default and
+  more rounds run only when answers open decisions that change the spec, to
+  limit the human's time. Skipped for bug fixes, small changes, and on "no
+  grilling".
