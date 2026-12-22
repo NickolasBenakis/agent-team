@@ -19,6 +19,22 @@ spawned into their own sidebar section with one command.
 | 🛠️ Fullstack Engineer | `team-fullstack` | factory/oneshot, codebase-design, improve-codebase-architecture, api-and-interface-design, tdd, source-driven-development, observability-and-instrumentation |
 | 🧪 QA Engineer | `team-qa` | webapp-testing, exploratory-testing, break-it, security-testing, diagnosing-bugs, emil-prep-for-prod |
 
+## Use it as a template
+
+This repo is meant to be copied and changed. It runs on bb as shipped, and the
+parts split cleanly if you use another harness:
+
+| Part | Tied to bb? | To use it elsewhere |
+|---|---|---|
+| Persona skills (`skills/team-*`, `break-it`) | Lightly: they mention `bb thread tell` and bb worktrees | Keep the roles, `STATUS:` lines and `.team/` files; swap the messaging commands for your harness's |
+| Vendored skills (`vendor/`) | No | Use as they are, or swap in your own picks |
+| `skills/team-up/scripts/team-up.sh` | Yes: it spawns threads with the bb CLI | Rewrite it for however your harness starts and parents agents |
+| `plugin/` | Yes: a bb plugin | Drop it; the team works without @-tag autocomplete |
+
+Click **Use this template** on GitHub, then change the personas, the skills
+each one leans on, and the limits in `team-orchestrator`. `DECISIONS.md`
+records why each choice was made, so you know what you are undoing.
+
 ## Requirements
 
 - [bb](https://getbb.app) 0.49 or newer, with the `bb` CLI on your PATH.
